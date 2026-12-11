@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>易经可视化 · 三版并排 | I Ching Visualization Portfolio</title>
+<meta name="description" content="同一个命题，三个大模型各自的《易经》三维可视化实现，可分别在线预览。">
+<style>
+  :root{
+    --bg:#0a0c12; --panel:#11151f; --line:#222a3a; --text:#e8ecf4; --dim:#8b95a8;
+    --gold:#c8a464; --gold-soft:#e0c08a;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:radial-gradient(1200px 700px at 50% -10%, #182033 0%, var(--bg) 60%);
+    color:var(--text); font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:64px 24px 80px}
+  header{text-align:center;margin-bottom:56px}
+  .kicker{color:var(--gold);letter-spacing:.35em;font-size:12px;text-transform:uppercase;margin-bottom:18px}
+  h1{font-size:clamp(30px,4.4vw,52px);margin:0 0 14px;font-weight:600;letter-spacing:.02em}
+  h1 em{font-style:normal;color:var(--gold-soft)}
+  .sub{color:var(--dim);font-size:15px;line-height:1.9;max-width:720px;margin:0 auto}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:26px}
+  .card{
+    background:linear-gradient(180deg,var(--panel),#0d1118);border:1px solid var(--line);
+    border-radius:16px;overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+  }
+  .card:hover{transform:translateY(-6px);border-color:#3a4560;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+  .shot{position:relative;aspect-ratio:16/10;overflow:hidden;background:#05070c}
+  .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+  .card:hover .shot img{transform:scale(1.05)}
+  .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(8,10,16,.9))}
+  .tag{position:absolute;left:14px;top:14px;z-index:2;font-size:11px;letter-spacing:.12em;padding:5px 10px;border-radius:999px;
+       background:rgba(200,164,100,.14);color:var(--gold-soft);border:1px solid rgba(200,164,100,.35)}
+  .body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+  h2{margin:0;font-size:20px;font-weight:600;letter-spacing:.01em}
+  h2 span{display:block;font-size:12px;color:var(--dim);font-weight:400;letter-spacing:.08em;margin-top:6px}
+  .desc{color:var(--dim);font-size:14px;line-height:1.8;margin:0;flex:1}
+  .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font-size:11px;color:#aab3c5;border:1px solid var(--line);border-radius:6px;padding:4px 8px;background:#0b0f16}
+  .actions{display:flex;gap:10px;margin-top:6px}
+  .btn{flex:1;text-align:center;text-decoration:none;font-size:14px;padding:11px 14px;border-radius:10px;border:1px solid var(--line);color:var(--text);transition:.2s}
+  .btn:hover{background:#1a2130}
+  .btn.primary{background:var(--gold);border-color:var(--gold);color:#12151c;font-weight:600}
+  .btn.primary:hover{background:var(--gold-soft)}
+  footer{margin-top:64px;text-align:center;color:#5c6478;font-size:12px;line-height:2}
+  footer a{color:#7d879c;text-decoration:none;border-bottom:1px solid #2a3345}
+  @media (max-width:560px){ .wrap{padding:40px 16px 60px} .actions{flex-direction:column} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Portfolio · 2026</div>
+    <h1>同一个命题，<em>三种解法</em></h1>
+    <p class="sub">让多个顶尖大模型各自独立实现同一件事：把《易经》六十四卦做成可探索的三维空间。<br>下面是三个版本，点开即可分别预览。</p>
+  </header>
+
+  <main class="grid">
+    <article class="card">
+      <div class="shot"><span class="tag">VERSION 01</span><img src="assets/interactive.png" alt="易象光学 截图"></div>
+      <div class="body">
+        <h2>易象光学<span>I-Ching Optics Observatory · 六十四卦三维科学知识空间</span></h2>
+        <p class="desc">以光学与科学为骨架重构六十四卦：三维星环阵列、干涉阵、光谱轴，把每一卦当作一束可观测的光。</p>
+        <div class="meta"><span class="chip">Three.js</span><span class="chip">科学意象</span><span class="chip">光学隐喻</span></div>
+        <div class="actions">
+          <a class="btn primary" href="interactive/">在线预览</a>
+          <a class="btn" href="https://github.com/kindle-the-life/i-ching-visualization/tree/main/interactive-3d-i-ching-experience">源码</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><span class="tag">VERSION 02</span><img src="assets/immersive.png" alt="易境 YIJING 截图"></div>
+      <div class="body">
+        <h2>易境 YIJING<span>在变化中，看见恒常 · Bilingual Atlas</span></h2>
+        <p class="desc">中英双语知识空间：球面、二进制排布、上下卦矩阵三种布局可切换，叠加错卦综卦关系，支持拼音检索与书签。</p>
+        <div class="meta"><span class="chip">中英双语</span><span class="chip">三种布局</span><span class="chip">Playwright 用例</span></div>
+        <div class="actions">
+          <a class="btn primary" href="immersive/">在线预览</a>
+          <a class="btn" href="https://github.com/kindle-the-life/i-ching-visualization/tree/main/immersive-3d-i-ching-experience">源码</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><span class="tag">VERSION 03</span><img src="assets/bilingual.png" alt="易经三维宇宙 截图"></div>
+      <div class="body">
+        <h2>易经 · 六十四卦三维宇宙<span>I Ching 3D Universe · Interactive Guide</span></h2>
+        <p class="desc">把六十四卦放进一片三维宇宙：漫游卦象、点开单卦看爻线与变卦，中英双语导览，交互取向最强的一版。</p>
+        <div class="meta"><span class="chip">三维宇宙</span><span class="chip">变卦交互</span><span class="chip">双语导览</span></div>
+        <div class="actions">
+          <a class="btn primary" href="bilingual/">在线预览</a>
+          <a class="btn" href="https://github.com/kindle-the-life/i-ching-visualization/tree/main/bilingual-3d-i-ching-visualization">源码</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    三个版本均由大模型生成，纯前端、无后端、无需账号 · 源码与说明见
+    <a href="https://github.com/kindle-the-life/i-ching-visualization">GitHub 仓库</a>
+  </footer>
+</div>
+</body>
+</html>
