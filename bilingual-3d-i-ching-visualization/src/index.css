@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Noto Serif SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", "Source Han Serif SC", serif;
+  --color-ink: #06070d;
+  --color-gold: #f3c969;
+  --color-jade: #5eead4;
+  --color-cinnabar: #ef5350;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #06070d;
+  color: #e9e6dc;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(243, 201, 105, 0.35);
+}
+
+.font-cn {
+  font-family: var(--font-serif);
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.025));
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.text-gradient-gold {
+  background: linear-gradient(100deg, #fff1c4 0%, #f3c969 45%, #e08a3c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.section-bg {
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(94, 234, 212, 0.06), transparent 50%),
+    radial-gradient(ellipse at 90% 30%, rgba(243, 201, 105, 0.06), transparent 50%);
+}
+
+/* custom scrollbars */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #f3c969;
+  box-shadow: 0 0 12px rgba(243, 201, 105, 0.8);
+  cursor: pointer;
+  border: 2px solid #1a1405;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #f3c969;
+  border: 2px solid #1a1405;
+  cursor: pointer;
+}
+
+/* coin toss */
+.coin-scene {
+  perspective: 700px;
+}
+.coin {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  transform-style: preserve-3d;
+  transition: transform 1.3s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+.coin-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 15px;
+  text-align: center;
+  line-height: 1.1;
+  box-shadow: inset 0 0 0 4px rgba(0, 0, 0, 0.25), inset 0 0 14px rgba(0, 0, 0, 0.35);
+}
+.coin-face::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 3px solid rgba(0, 0, 0, 0.35);
+  border-radius: 3px;
+  opacity: 0;
+}
+.coin-yang {
+  background: radial-gradient(circle at 35% 30%, #fff2b8, #f3c969 45%, #b8812b);
+  color: #4a2f05;
+}
+.coin-yin {
+  background: radial-gradient(circle at 35% 30%, #c7d6ff, #7f98e6 45%, #3a4a9a);
+  color: #0e1740;
+  transform: rotateX(180deg);
+}
+@keyframes hop {
+  0% { transform: translateY(0); }
+  40% { transform: translateY(-70px); }
+  100% { transform: translateY(0); }
+}
+@keyframes hop2 {
+  0% { transform: translateY(0); }
+  40% { transform: translateY(-70px); }
+  100% { transform: translateY(0); }
+}
+.hop {
+  animation: hop 1.3s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+.hop2 {
+  animation: hop2 1.3s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up {
+  animation: fadeUp 0.6s ease both;
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(243, 201, 105, 0.45); }
+  50% { box-shadow: 0 0 0 10px rgba(243, 201, 105, 0); }
+}
+.pulse-glow {
+  animation: pulseGlow 2.2s infinite;
+}
