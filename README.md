@@ -8,9 +8,9 @@ Three independent takes on the same brief: an explorable, three-dimensional read
 
 | 目录 | 主题 | 说明 |
 |---|---|---|
-| `interactive-3d-i-ching-experience/` | 易经 · 六十四卦三维宇宙 / I Ching 3D Universe | 交互式三维卦象空间，点击爻线查看变卦 |
+| `interactive-3d-i-ching-experience/` | 易象光学 · 六十四卦三维科学知识空间 / I-Ching Optics Observatory | 以「光学/科学」视角组织六十四卦，三维星环阵列与干涉阵、光谱等科学意象 |
 | `immersive-3d-i-ching-experience/` | 易境 YIJING · 在变化中，看见恒常 | 中英双语知识空间：球面 / 二进制 / 上下卦矩阵三种布局，支持关系叠加、拼音检索、书签 |
-| `bilingual-3d-i-ching-visualization/` | 易象光学 · 六十四卦三维科学知识空间 / I-Ching Optics Observatory | 双语科学知识空间视角，以「光学」意象组织六十四卦 |
+| `bilingual-3d-i-ching-visualization/` | 易经 · 六十四卦三维宇宙 / I Ching 3D Universe | 三维互动卦象宇宙，中英双语导览，点击爻线查看变卦 |
 
 ## 运行 / Run
 
